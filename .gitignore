@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+kb/index_cache.npz
+*.log
+.pytest_cache/

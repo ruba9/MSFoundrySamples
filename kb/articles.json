@@ -1,0 +1,110 @@
+[
+  {
+    "id": "KB-001",
+    "lang": "en",
+    "category": "Account",
+    "title": "Reset a forgotten password",
+    "problem": "User cannot sign in and forgot their password or the account is locked after too many attempts.",
+    "solution": "1. Go to the sign-in page and click 'Forgot password'. 2. Enter the registered email and submit. 3. Open the reset link sent to the email (valid for 30 minutes). 4. Set a new password with at least 12 characters, one number and one symbol. 5. If the account shows 'locked', wait 15 minutes or ask an admin to unlock it from the Admin Console > Users > Unlock.",
+    "tags": ["password", "login", "locked", "reset", "account"]
+  },
+  {
+    "id": "KB-002",
+    "lang": "en",
+    "category": "Connectivity",
+    "title": "VPN will not connect",
+    "problem": "The corporate VPN client fails to connect or drops repeatedly.",
+    "solution": "1. Confirm the device has internet without VPN. 2. Update the VPN client to the latest version. 3. Switch the protocol from UDP to TCP in client settings. 4. Flush DNS: run 'ipconfig /flushdns' (Windows). 5. If error code 809/812 appears, the account may lack VPN entitlement — raise a ticket to grant the 'VPN-Users' group.",
+    "tags": ["vpn", "network", "connection", "remote", "809", "812"]
+  },
+  {
+    "id": "KB-003",
+    "lang": "en",
+    "category": "Email",
+    "title": "Emails are stuck in Outbox",
+    "problem": "Outgoing mail stays in the Outbox and is not delivered.",
+    "solution": "1. Check the mailbox is not over quota (Settings > Storage). 2. Verify the attachment is under 25 MB. 3. Set the account back Online (Send/Receive > Work Offline toggled off). 4. Restart the mail client. 5. If it persists, recreate the outgoing (SMTP) profile with port 587 and STARTTLS.",
+    "tags": ["email", "outlook", "smtp", "outbox", "delivery"]
+  },
+  {
+    "id": "KB-004",
+    "lang": "en",
+    "category": "Hardware",
+    "title": "Network printer is offline",
+    "problem": "A shared network printer shows offline and will not print.",
+    "solution": "1. Confirm the printer is powered on and shows a valid IP on its panel. 2. Ping the printer IP from your PC. 3. Remove and re-add the printer using the IP, not the name. 4. Clear the print queue (Services > Print Spooler > Restart). 5. If still offline, the print server queue may be paused — raise a ticket for the Infrastructure team.",
+    "tags": ["printer", "hardware", "offline", "spooler", "print"]
+  },
+  {
+    "id": "KB-005",
+    "lang": "en",
+    "category": "Billing",
+    "title": "Unexpected charge on the invoice",
+    "problem": "Customer sees a charge they do not recognize on their monthly invoice.",
+    "solution": "1. Open Billing > Invoices and download the itemized PDF. 2. Match each line to active subscriptions. 3. Pro-rated charges appear when a plan changes mid-cycle. 4. If a charge is still unclear, open a billing dispute ticket with the invoice number and line item; Finance responds within 2 business days.",
+    "tags": ["billing", "invoice", "charge", "payment", "refund"]
+  },
+  {
+    "id": "KB-006",
+    "lang": "en",
+    "category": "Access",
+    "title": "Multi-factor authentication (MFA) not working",
+    "problem": "User does not receive the MFA code or the authenticator app rejects the login.",
+    "solution": "1. Ensure the phone time is set to automatic (authenticator codes are time-based). 2. Try the 'Approve request' push instead of the code. 3. Use a backup code if available. 4. If the phone was replaced, an admin must reset MFA registration from Admin Console > Security > MFA > Require re-registration.",
+    "tags": ["mfa", "2fa", "authenticator", "otp", "security", "login"]
+  },
+  {
+    "id": "KB-101",
+    "lang": "ar",
+    "category": "الحساب",
+    "title": "إعادة تعيين كلمة المرور المنسية",
+    "problem": "لا يستطيع المستخدم تسجيل الدخول وقد نسي كلمة المرور أو تم قفل الحساب بعد محاولات عديدة.",
+    "solution": "1. افتح صفحة تسجيل الدخول واضغط على «نسيت كلمة المرور». 2. أدخل البريد الإلكتروني المسجل وأرسله. 3. افتح رابط إعادة التعيين المُرسل إلى بريدك (صالح لمدة 30 دقيقة). 4. عيّن كلمة مرور جديدة لا تقل عن 12 حرفاً وتحتوي رقماً ورمزاً. 5. إذا ظهر أن الحساب «مقفل»، انتظر 15 دقيقة أو اطلب من المشرف فتحه من لوحة الإدارة > المستخدمون > إلغاء القفل.",
+    "tags": ["كلمة المرور", "تسجيل الدخول", "مقفل", "إعادة تعيين", "حساب"]
+  },
+  {
+    "id": "KB-102",
+    "lang": "ar",
+    "category": "الاتصال",
+    "title": "تعذر الاتصال بالشبكة الافتراضية VPN",
+    "problem": "يفشل عميل VPN في الاتصال أو ينقطع بشكل متكرر.",
+    "solution": "1. تأكد من وجود إنترنت على الجهاز بدون VPN. 2. حدّث عميل VPN إلى أحدث إصدار. 3. غيّر البروتوكول من UDP إلى TCP في الإعدادات. 4. امسح ذاكرة DNS بالأمر 'ipconfig /flushdns' على ويندوز. 5. إذا ظهر رمز الخطأ 809 أو 812، فقد لا يملك الحساب صلاحية VPN — افتح تذكرة لإضافته إلى مجموعة 'VPN-Users'.",
+    "tags": ["في بي إن", "الشبكة", "الاتصال", "عن بعد", "809", "812"]
+  },
+  {
+    "id": "KB-103",
+    "lang": "ar",
+    "category": "البريد الإلكتروني",
+    "title": "رسائل عالقة في صندوق الصادر",
+    "problem": "تبقى الرسائل الصادرة في صندوق الصادر ولا يتم إرسالها.",
+    "solution": "1. تأكد أن صندوق البريد لم يتجاوز الحد المسموح (الإعدادات > التخزين). 2. تحقق أن حجم المرفق أقل من 25 ميغابايت. 3. أعد الحساب إلى وضع الاتصال (إلغاء وضع «العمل دون اتصال»). 4. أعد تشغيل برنامج البريد. 5. إذا استمرت المشكلة، أعد إنشاء إعدادات الإرسال SMTP على المنفذ 587 مع STARTTLS.",
+    "tags": ["البريد", "أوتلوك", "smtp", "الصادر", "الإرسال"]
+  },
+  {
+    "id": "KB-104",
+    "lang": "ar",
+    "category": "الأجهزة",
+    "title": "الطابعة الشبكية غير متصلة",
+    "problem": "تظهر الطابعة المشتركة على أنها غير متصلة ولا تطبع.",
+    "solution": "1. تأكد أن الطابعة تعمل وتعرض عنوان IP صحيحاً على شاشتها. 2. جرّب اختبار الاتصال ping لعنوان الطابعة. 3. احذف الطابعة وأعد إضافتها باستخدام عنوان IP وليس الاسم. 4. امسح قائمة انتظار الطباعة (الخدمات > Print Spooler > إعادة التشغيل). 5. إذا بقيت غير متصلة، فقد تكون قائمة خادم الطباعة موقوفة — افتح تذكرة لفريق البنية التحتية.",
+    "tags": ["الطابعة", "الأجهزة", "غير متصلة", "الطباعة"]
+  },
+  {
+    "id": "KB-105",
+    "lang": "ar",
+    "category": "الفوترة",
+    "title": "رسوم غير متوقعة على الفاتورة",
+    "problem": "يرى العميل رسماً لا يتعرف عليه في فاتورته الشهرية.",
+    "solution": "1. افتح الفوترة > الفواتير ونزّل ملف PDF المفصّل. 2. طابق كل بند مع الاشتراكات الفعّالة. 3. تظهر الرسوم التناسبية عند تغيير الخطة في منتصف الدورة. 4. إذا بقي البند غير واضح، افتح تذكرة اعتراض على الفوترة مع رقم الفاتورة والبند؛ يرد قسم المالية خلال يومي عمل.",
+    "tags": ["الفوترة", "الفاتورة", "رسوم", "الدفع", "استرداد"]
+  },
+  {
+    "id": "KB-106",
+    "lang": "ar",
+    "category": "الوصول",
+    "title": "المصادقة الثنائية MFA لا تعمل",
+    "problem": "لا يصل رمز المصادقة الثنائية أو يرفض تطبيق المصادقة تسجيل الدخول.",
+    "solution": "1. تأكد أن وقت الهاتف مضبوط تلقائياً (رموز المصادقة مبنية على الوقت). 2. جرّب إشعار «الموافقة على الطلب» بدلاً من الرمز. 3. استخدم رمز احتياطي إن وُجد. 4. إذا تم تغيير الهاتف، يجب على المشرف إعادة تعيين تسجيل MFA من لوحة الإدارة > الأمان > MFA > طلب إعادة التسجيل.",
+    "tags": ["المصادقة الثنائية", "otp", "الأمان", "تسجيل الدخول"]
+  }
+]

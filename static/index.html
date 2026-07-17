@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genysis · Voice Ticketing Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>Genysis</h1>
+        <span class="tag">Voice Ticketing Agent · EN / العربية</span>
+      </div>
+      <div class="status" id="status">idle</div>
+    </header>
+
+    <main>
+      <section class="transcript" id="transcript"></section>
+      <aside class="tools" id="tools">
+        <h3>Agent activity</h3>
+        <ul id="toolList"></ul>
+      </aside>
+    </main>
+
+    <footer>
+      <button id="callBtn" class="call">Start call</button>
+      <button id="muteBtn" class="mute" disabled>🎤 Mic off</button>
+      <form id="textForm" class="textform">
+        <input id="textInput" type="text" placeholder="Type a message (English or العربية)…" autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </footer>
+  </div>
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
