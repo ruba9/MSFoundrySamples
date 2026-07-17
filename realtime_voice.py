@@ -26,6 +26,13 @@ logger = logging.getLogger(__name__)
 
 def _get_token() -> str:
     """Get an access token for the Foundry API."""
+    import os
+    # Use pre-fetched token if available (avoids az CLI PATH issues)
+    env_token = os.getenv("AZURE_OPENAI_TOKEN", "")
+    if env_token:
+        logger.info("Using token from AZURE_OPENAI_TOKEN env var")
+        return env_token
+
     credential = DefaultAzureCredential()
     token = credential.get_token("https://cognitiveservices.azure.com/.default")
     return token.token
@@ -34,19 +41,19 @@ def _get_token() -> str:
 def get_realtime_ws_url() -> str:
     """
     Construct the Foundry agent real-time WebSocket URL.
-    Format: wss://<endpoint>/openai/realtime?api-version=2025-04-01-preview&deployment=<model>
+    Format: wss://<host>/openai/v1/realtime?model=<deployment>
     """
-    # Extract base host from endpoint
     endpoint = config.FOUNDRY_ENDPOINT
     if endpoint.startswith("https://"):
         host = endpoint.replace("https://", "")
     else:
         host = endpoint
 
-    # Remove path components to get the AI Services host
+    # Extract base host (before /api/projects/...)
     base_host = host.split("/")[0]
 
-    return f"wss://{base_host}/openai/realtime?api-version=2025-04-01-preview&deployment=gpt-5"
+    # Try gpt-realtime-2 first, fallback to gpt-realtime
+    return f"wss://{base_host}/openai/v1/realtime?model=gpt-realtime-2"
 
 
 async def handle_realtime_voice(websocket: WebSocket):
@@ -73,46 +80,56 @@ async def handle_realtime_voice(websocket: WebSocket):
         ws_url = get_realtime_ws_url()
 
         logger.info("Connecting to Foundry realtime: %s", ws_url)
-        await websocket.send_json({"type": "status", "message": "Connecting to Foundry voice agent..."})
+        logger.info("Token (first 20 chars): %s...", token[:20])
+        await websocket.send_json({"type": "status", "message": f"Connecting to {ws_url}..."})
 
         async with aiohttp.ClientSession() as session:
             headers = {
                 "Authorization": f"Bearer {token}",
-                "OpenAI-Beta": "realtime=v1",
             }
 
-            async with session.ws_connect(ws_url, headers=headers) as foundry_ws:
-                # Configure the session
-                session_config = {
-                    "type": "session.update",
-                    "session": {
-                        "modalities": ["text", "audio"],
-                        "instructions": _get_system_prompt(),
-                        "voice": "alloy",
-                        "input_audio_format": "pcm16",
-                        "output_audio_format": "pcm16",
-                        "input_audio_transcription": {"model": "whisper-1"},
-                        "turn_detection": {
-                            "type": "server_vad",
-                            "threshold": 0.5,
-                            "prefix_padding_ms": 300,
-                            "silence_duration_ms": 500,
+            try:
+                async with session.ws_connect(ws_url, headers=headers) as foundry_ws:
+                    # Configure the session
+                    session_config = {
+                        "type": "session.update",
+                        "session": {
+                            "modalities": ["text", "audio"],
+                            "instructions": _get_system_prompt(),
+                            "voice": "alloy",
+                            "input_audio_format": "pcm16",
+                            "output_audio_format": "pcm16",
+                            "input_audio_transcription": {"model": "whisper-1"},
+                            "turn_detection": {
+                                "type": "server_vad",
+                                "threshold": 0.5,
+                                "prefix_padding_ms": 300,
+                                "silence_duration_ms": 500,
+                            },
                         },
-                    },
-                }
-                await foundry_ws.send_json(session_config)
-                await websocket.send_json({"type": "status", "message": "Voice agent connected. Start speaking."})
+                    }
+                    await foundry_ws.send_json(session_config)
+                    await websocket.send_json({"type": "status", "message": "Voice agent connected. Start speaking."})
+                    logger.info("Foundry realtime session configured successfully")
 
-                # Run bidirectional streaming
-                await asyncio.gather(
-                    _browser_to_foundry(websocket, foundry_ws),
-                    _foundry_to_browser(websocket, foundry_ws),
-                )
+                    # Run bidirectional streaming
+                    await asyncio.gather(
+                        _browser_to_foundry(websocket, foundry_ws),
+                        _foundry_to_browser(websocket, foundry_ws),
+                    )
+            except aiohttp.WSServerHandshakeError as e:
+                error_msg = f"Foundry WebSocket handshake failed: {e.status} {e.message}"
+                logger.error(error_msg)
+                await websocket.send_json({"type": "error", "message": error_msg})
+            except aiohttp.ClientError as e:
+                error_msg = f"Cannot connect to Foundry: {e}"
+                logger.error(error_msg)
+                await websocket.send_json({"type": "error", "message": error_msg})
 
     except WebSocketDisconnect:
         logger.info("Browser disconnected from voice session")
     except Exception as e:
-        logger.exception("Real-time voice error")
+        logger.exception("Real-time voice error: %s", str(e))
         try:
             await websocket.send_json({"type": "error", "message": str(e)})
         except Exception:

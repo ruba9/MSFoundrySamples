@@ -154,23 +154,59 @@ graph TB
 
 ## Prerequisites
 
-### Azure
-- [ ] Azure subscription
-- [ ] Azure AI Foundry project ([Create resources](https://learn.microsoft.com/en-us/azure/foundry/tutorials/quickstart-create-foundry-resources))
-- [ ] `gpt-realtime` model deployed ([Deploy guide](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/realtime-audio#deploy-a-model-for-real-time-audio))
-- [ ] Azure App Service (for Audio Bridge — needs WebSocket support)
-- [ ] Azure CLI installed (`az login`)
+### Azure Access & Permissions
+- [ ] Azure subscription (Pay-as-you-go or Enterprise)
+- [ ] **Owner** or **Contributor** role on the resource group
+- [ ] **Cognitive Services OpenAI User** role assigned to your account (for local dev)
+- [ ] Access granted to Azure OpenAI Service (apply at https://aka.ms/oai/access if not yet approved)
+- [ ] Azure AI Foundry project created ([Create resources](https://learn.microsoft.com/en-us/azure/foundry/tutorials/quickstart-create-foundry-resources))
+- [ ] `gpt-realtime` or `gpt-realtime-2` model deployed in your project
+- [ ] Region that supports realtime models (East US 2, Sweden Central, West US 3 — check [region availability](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models#model-summary-table-and-region-availability))
 
-### Genesys
-- [ ] Genesys Cloud CX organization (CX3+ license)
-- [ ] Admin access to Genesys Cloud Admin
-- [ ] AudioHook add-on license
-- [ ] Phone number (DID) provisioned
-- [ ] Architect access (call flow design)
+### Azure Resources (Deployment)
+- [ ] **Azure App Service** (B1 plan or higher — Free/Shared don't support WebSockets)
+  - WebSockets enabled
+  - Python 3.11 runtime
+  - System-assigned Managed Identity enabled
+- [ ] **Azure RBAC** role assignment: Managed Identity → `Cognitive Services OpenAI User` on the AI Services resource
+- [ ] (Optional) **Application Insights** for monitoring
+- [ ] (Optional) **Azure Key Vault** for secret management
 
-### Development
-- [ ] Python 3.10+
-- [ ] `pip install openai[realtime] azure-identity aiohttp fastapi uvicorn`
+### Genesys Cloud CX
+- [ ] Genesys Cloud CX organization — **CX3 license or higher** (required for bot/AI features)
+- [ ] **AudioHook add-on license** — contact your Genesys account team to enable
+- [ ] Admin role: **Master Admin** or **Integrations Admin** (to configure AudioHook)
+- [ ] Architect role: **Architect Admin** (to create/edit call flows)
+- [ ] Telephony: at least one **DID phone number** provisioned and available
+- [ ] Network: outbound WebSocket connections allowed from Genesys to your Azure App Service (port 443)
+
+### Genesys AudioHook Requirements
+- [ ] AudioHook feature enabled on your org (Genesys support must activate this)
+- [ ] Your Azure App Service must be publicly reachable via `wss://` (TLS required)
+- [ ] Shared secret or API key for authentication between Genesys and your bridge
+- [ ] Genesys egress IPs allowlisted if using App Service access restrictions (see [public IPs](https://help.genesys.cloud/articles/public-ip-addresses/))
+
+### Local Development
+- [ ] Python 3.10 or higher
+- [ ] Azure CLI installed and logged in (`az login`)
+- [ ] Dependencies installed:
+  ```bash
+  pip install fastapi uvicorn aiohttp azure-identity python-dotenv
+  ```
+- [ ] Microphone access (for testing the Genesys Mimic demo locally)
+- [ ] Chrome or Edge browser (best Web Audio API support)
+
+### Accounts & Credentials Checklist
+
+| Item | Where to get it | Used by |
+|------|----------------|---------|
+| Azure subscription ID | Azure Portal → Subscriptions | `az` commands |
+| AI Services endpoint | Foundry Portal → Project → Overview | Audio Bridge config |
+| `gpt-realtime` deployment name | Foundry Portal → Models + endpoints | Audio Bridge config |
+| Genesys Cloud org URL | `https://apps.<region>.pure.cloud` | Admin portal |
+| Genesys Admin credentials | Your org's admin account | Integration setup |
+| AudioHook shared secret | You generate this | Both Genesys config and bridge |
+| DID phone number | Genesys Admin → Telephony → Numbers | Architect call flow |
 
 ---
 
